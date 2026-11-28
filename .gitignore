@@ -1,0 +1,8 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+artifacts/
+*.user
+*.suo
+cards.json
+hidden-icons.json
