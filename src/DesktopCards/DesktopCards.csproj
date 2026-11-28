@@ -4,6 +4,11 @@
     <TargetFramework>net9.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/DesktopCards.ico</ApplicationIcon>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/DesktopCards.ico" />
+  </ItemGroup>
 </Project>

@@ -1,6 +1,8 @@
 using System;
 using System.Drawing;
 
+using static DesktopCards.UiText;
+
 namespace DesktopCards;
 
 internal enum CardOrigin { TopRight, TopLeft, BottomRight, BottomLeft }
@@ -20,7 +22,7 @@ internal sealed record CardPlacement(int Id, int OffsetX, int OffsetY, int Width
 {
     internal const int MinimumWidth = 124;
     internal const int MinimumHeight = 72;
-    internal string DisplayTitle => string.IsNullOrWhiteSpace(Title) ? $"卡片 {Id + 1}" : Title.Trim();
+    internal string DisplayTitle => string.IsNullOrWhiteSpace(Title) ? T("NumberedCard", Id + 1) : Title.Trim();
 
     internal static CardPlacement[] DefaultLayout() =>
         [new(0, 284, 18, 252, 220), new(1, 20, 18, 252, 132), new(2, 20, 162, 252, 132)];

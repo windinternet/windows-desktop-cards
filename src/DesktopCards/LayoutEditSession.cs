@@ -183,5 +183,5 @@ internal sealed class LayoutEditSession(CardStore store, Size workArea)
         }
     }
 
-    internal void Save() => store.SaveLayout(cards, Options, Appearance);
+    internal void Save(string language) => store.SaveLayout(cards, Options, Appearance, language);
 }

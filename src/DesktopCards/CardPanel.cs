@@ -8,6 +8,8 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
+using static DesktopCards.UiText;
+
 namespace DesktopCards;
 
 internal sealed class CardPanel : ScrollableControl
@@ -44,7 +46,7 @@ internal sealed class CardPanel : ScrollableControl
             ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
         Bounds = bounds;
         Text = $"AnyThing.DesktopCard.{card + 1}";
-        AccessibleName = $"桌面卡片 {card + 1}";
+        AccessibleName = T("CardAccessibility", card + 1);
         TabStop = true;
         AutoScroll = true;
         AllowDrop = true;
@@ -221,7 +223,7 @@ internal sealed class CardPanel : ScrollableControl
                 var buttonBounds = EditButton(i);
                 using var shape = RoundedBounds(buttonBounds, Px(5));
                 graphics.FillPath(button, shape);
-                TextRenderer.DrawText(graphics, i == 0 ? "删除" : "关闭", labelFont, buttonBounds, Color.White,
+                TextRenderer.DrawText(graphics, i == 0 ? T("Remove") : T("Close"), labelFont, buttonBounds, Color.White,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
             }
             using var grip = new SolidBrush(Color.FromArgb(220, 242, 246, 255));
@@ -356,13 +358,13 @@ internal sealed class CardPanel : ScrollableControl
         if (index >= 0)
         {
             string path = items[index].Path;
-            menu.Items.Add("打开", null, (_, _) => Open(path));
-            menu.Items.Add("从卡片移除", null, (_, _) => Save(store.Read(card).Where(item =>
+            menu.Items.Add(T("Open"), null, (_, _) => Open(path));
+            menu.Items.Add(T("RemoveItem"), null, (_, _) => Save(store.Read(card).Where(item =>
                 !string.Equals(item, path, StringComparison.OrdinalIgnoreCase)).ToArray()));
         }
         else
         {
-            menu.Items.Add("添加文件…", null, (_, _) =>
+            menu.Items.Add(T("AddFiles"), null, (_, _) =>
             {
                 using var picker = new OpenFileDialog { Multiselect = true, DereferenceLinks = false };
                 if (picker.ShowDialog() == DialogResult.OK)
@@ -469,7 +471,7 @@ internal sealed class CardPanel : ScrollableControl
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show(error.Message, "无法保存桌面卡片", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(error.Message, T("SaveCardFailed"), MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -529,8 +531,8 @@ internal sealed class CardPanel : ScrollableControl
     }
 
     private void UpdateTooltip() => tooltip.SetToolTip(this,
-        hovered >= 0 ? items[hovered].Name : store.LoadError is not null ? "无法读取原有卡片配置" :
-        items.Count == 0 ? "拖入文件、文件夹或快捷方式" : null);
+        hovered >= 0 ? items[hovered].Name : store.LoadError is not null ? T("ReadCardFailed") :
+        items.Count == 0 ? T("DropHint") : null);
 
     private static void Open(string path)
     {
@@ -540,7 +542,7 @@ internal sealed class CardPanel : ScrollableControl
         }
         catch (Exception error) when (error is Win32Exception or InvalidOperationException or FileNotFoundException)
         {
-            MessageBox.Show(error.Message, "无法打开此项目", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(error.Message, T("OpenItemFailed"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 

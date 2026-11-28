@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>桌面卡片</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>桌面卡片设置</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>设置…</value></data>
+  <data name="ShowCards" xml:space="preserve"><value>显示卡片</value></data>
+  <data name="HideCards" xml:space="preserve"><value>隐藏卡片</value></data>
+  <data name="Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Layout" xml:space="preserve"><value>布局</value></data>
+  <data name="Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="CardLayout" xml:space="preserve"><value>卡片布局</value></data>
+  <data name="LayoutMode" xml:space="preserve"><value>布局模式</value></data>
+  <data name="Free" xml:space="preserve"><value>自由</value></data>
+  <data name="Grid" xml:space="preserve"><value>网格</value></data>
+  <data name="GridSpacing" xml:space="preserve"><value>网格间距</value></data>
+  <data name="Origin" xml:space="preserve"><value>桌面原点</value></data>
+  <data name="TopRight" xml:space="preserve"><value>右上角</value></data>
+  <data name="TopLeft" xml:space="preserve"><value>左上角</value></data>
+  <data name="BottomRight" xml:space="preserve"><value>右下角</value></data>
+  <data name="BottomLeft" xml:space="preserve"><value>左下角</value></data>
+  <data name="Pixels" xml:space="preserve"><value>像素</value></data>
+  <data name="LayoutGuide" xml:space="preserve"><value>在桌面或预览中拖动卡片，拖任意一角调整大小。</value></data>
+  <data name="Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Remove" xml:space="preserve"><value>删除</value></data>
+  <data name="Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="ClosedSuffix" xml:space="preserve"><value>（已关闭）</value></data>
+  <data name="HorizontalOffset" xml:space="preserve"><value>水平边距</value></data>
+  <data name="VerticalOffset" xml:space="preserve"><value>垂直边距</value></data>
+  <data name="Width" xml:space="preserve"><value>宽度</value></data>
+  <data name="Height" xml:space="preserve"><value>高度</value></data>
+  <data name="Preview" xml:space="preserve"><value>主屏布局预览</value></data>
+  <data name="SaveSettings" xml:space="preserve"><value>保存设置</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="SaveSettingsFailed" xml:space="preserve"><value>无法保存设置</value></data>
+  <data name="Scope" xml:space="preserve"><value>外观应用范围</value></data>
+  <data name="DefaultAppearance" xml:space="preserve"><value>所有卡片的默认外观</value></data>
+  <data name="FollowDefault" xml:space="preserve"><value>跟随默认外观</value></data>
+  <data name="CardTitle" xml:space="preserve"><value>卡片标题</value></data>
+  <data name="ShowTitle" xml:space="preserve"><value>显示标题</value></data>
+  <data name="ShowIconNames" xml:space="preserve"><value>显示图标名称</value></data>
+  <data name="ShowBorder" xml:space="preserve"><value>显示细边框</value></data>
+  <data name="IconSize" xml:space="preserve"><value>图标大小</value></data>
+  <data name="IconGap" xml:space="preserve"><value>排列间距</value></data>
+  <data name="CornerRadius" xml:space="preserve"><value>圆角</value></data>
+  <data name="Transparency" xml:space="preserve"><value>透明度</value></data>
+  <data name="Blur" xml:space="preserve"><value>模糊强度</value></data>
+  <data name="PickGlassColor" xml:space="preserve"><value>选择玻璃颜色</value></data>
+  <data name="PickTextColor" xml:space="preserve"><value>选择文字颜色</value></data>
+  <data name="ResetAppearance" xml:space="preserve"><value>恢复默认外观</value></data>
+  <data name="ApplyTo" xml:space="preserve"><value>应用到</value></data>
+  <data name="Content" xml:space="preserve"><value>内容</value></data>
+  <data name="Title" xml:space="preserve"><value>标题</value></data>
+  <data name="TextColor" xml:space="preserve"><value>文字颜色</value></data>
+  <data name="Glass" xml:space="preserve"><value>玻璃</value></data>
+  <data name="GlassColor" xml:space="preserve"><value>玻璃颜色</value></data>
+  <data name="AppearanceGuide" xml:space="preserve"><value>更改会即时预览。透明度只调节底色，模糊强度可单独设置。</value></data>
+  <data name="TitleHint" xml:space="preserve"><value>每张卡片可单独命名</value></data>
+  <data name="ResetToDefault" xml:space="preserve"><value>恢复跟随默认</value></data>
+  <data name="RemoveItem" xml:space="preserve"><value>从卡片移除</value></data>
+  <data name="AddFiles" xml:space="preserve"><value>添加文件…</value></data>
+  <data name="SaveCardFailed" xml:space="preserve"><value>无法保存桌面卡片</value></data>
+  <data name="ReadCardFailed" xml:space="preserve"><value>无法读取原有卡片配置</value></data>
+  <data name="DropHint" xml:space="preserve"><value>拖入文件、文件夹或快捷方式</value></data>
+  <data name="OpenItemFailed" xml:space="preserve"><value>无法打开此项目</value></data>
+  <data name="InvalidJson" xml:space="preserve"><value>卡片配置应为 JSON 对象。</value></data>
+  <data name="InvalidLayout" xml:space="preserve"><value>卡片布局无效。</value></data>
+  <data name="CardDeleted" xml:space="preserve"><value>这张卡片已被删除。</value></data>
+  <data name="KeepingSettings" xml:space="preserve"><value>读取原有卡片失败，已保留原配置。{0}</value></data>
+  <data name="NumberedCard" xml:space="preserve"><value>卡片 {0}</value></data>
+  <data name="CardAccessibility" xml:space="preserve"><value>桌面卡片 {0}</value></data>
+  <data name="General" xml:space="preserve"><value>常规</value></data>
+  <data name="Language" xml:space="preserve"><value>界面语言</value></data>
+  <data name="LaunchAtSignIn" xml:space="preserve"><value>登录 Windows 时启动</value></data>
+  <data name="OpenSettingsFailed" xml:space="preserve"><value>无法打开设置</value></data>
+  <data name="StartupPathTooLong" xml:space="preserve"><value>程序路径太长，无法设置登录自启。请将程序移到路径较短的目录。</value></data>
+</root>

@@ -4,34 +4,38 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
+using static DesktopCards.UiText;
+
 namespace DesktopCards;
 
 internal sealed class CardStore
 {
-    private readonly string path = Path.Combine(
+    private static readonly string DefaultPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "AnyThing", "DesktopCards", "cards.json");
+    private readonly string path;
 
     private sealed record State(CardPlacement[] Layout, Dictionary<int, string[]> Items, LayoutOptions Options,
-        CardAppearance? Appearance = null);
+        CardAppearance? Appearance = null, string? Language = null);
     private sealed record PreviousPlacement(int Id, int Right, int Top, int Width, int Height);
     private sealed record PreviousState(PreviousPlacement[] Layout, Dictionary<int, string[]> Items);
 
     private State state = new(CardPlacement.DefaultLayout(), new(), new());
 
-    internal CardStore()
+    internal CardStore(string? path = null)
     {
-        if (!File.Exists(path))
+        this.path = path ?? DefaultPath;
+        if (!File.Exists(this.path))
         {
             return;
         }
 
         try
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            using var document = JsonDocument.Parse(File.ReadAllText(this.path));
             if (document.RootElement.ValueKind != JsonValueKind.Object)
             {
-                throw new JsonException("卡片配置应为 JSON 对象。");
+                throw new JsonException(T("InvalidJson"));
             }
 
             if (document.RootElement.TryGetProperty(nameof(State.Layout), out _))
@@ -45,7 +49,7 @@ internal sealed class CardStore
                     loaded.Layout.Any(card => card is null) ||
                     loaded.Layout.Select(card => card.Id).Distinct().Count() != loaded.Layout.Length)
                 {
-                    throw new JsonException("卡片布局无效。");
+                    throw new JsonException(T("InvalidLayout"));
                 }
                 state = loaded with
                 {
@@ -74,6 +78,7 @@ internal sealed class CardStore
     internal IReadOnlyList<CardPlacement> Layout => state.Layout;
     internal LayoutOptions Options => state.Options;
     internal CardAppearance Appearance => state.Appearance ?? CardAppearance.Default;
+    internal string? Language => state.Language;
     internal event Action? ItemsChanged;
 
     private static State? MigrateLayout(PreviousState? previous) =>
@@ -90,24 +95,25 @@ internal sealed class CardStore
     {
         if (!state.Layout.Any(entry => entry.Id == card))
         {
-            throw new IOException("这张卡片已被删除。");
+            throw new IOException(T("CardDeleted"));
         }
         Persist(state with { Items = new(state.Items) { [card] = items } });
         ItemsChanged?.Invoke();
     }
 
-    internal void SaveLayout(IReadOnlyList<CardPlacement> layout, LayoutOptions options, CardAppearance appearance)
+    internal void SaveLayout(IReadOnlyList<CardPlacement> layout, LayoutOptions options, CardAppearance appearance,
+        string language)
     {
         var ids = layout.Select(card => card.Id).ToHashSet();
         var items = state.Items.Where(pair => ids.Contains(pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value);
-        Persist(new State(layout.ToArray(), items, options, appearance));
+        Persist(new State(layout.ToArray(), items, options, appearance, language));
     }
 
     private void Persist(State next)
     {
         if (LoadError is not null)
         {
-            throw new IOException($"读取原有卡片失败，已保留原配置。{LoadError}");
+            throw new IOException(T("KeepingSettings", LoadError));
         }
 
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);

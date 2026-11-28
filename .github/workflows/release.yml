@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 9.0.x
+      - name: Verify build and documentation
+        shell: pwsh
+        run: ./scripts/verify.ps1
+      - name: Package Windows app
+        shell: pwsh
+        run: ./scripts/package.ps1 -Version ($env:GITHUB_REF_NAME.Substring(1))
+      - name: Publish packages to GitHub Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $packages = "artifacts/release/$($tag.Substring(1))"
+          $assets = @("$packages/DesktopCards-portable.zip", "$packages/DesktopCards-setup.exe")
+          $flags = @('--verify-tag', '--generate-notes')
+          if ($tag.Contains('-')) {
+            $flags += '--prerelease'
+          }
+          gh release create $tag @assets @flags

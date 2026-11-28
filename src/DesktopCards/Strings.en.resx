@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>Desktop Cards</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Desktop Cards Settings</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Settings…</value></data>
+  <data name="ShowCards" xml:space="preserve"><value>Show cards</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Hide cards</value></data>
+  <data name="Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Layout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="CardLayout" xml:space="preserve"><value>Card layout</value></data>
+  <data name="LayoutMode" xml:space="preserve"><value>Layout mode</value></data>
+  <data name="Free" xml:space="preserve"><value>Free</value></data>
+  <data name="Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="GridSpacing" xml:space="preserve"><value>Grid spacing</value></data>
+  <data name="Origin" xml:space="preserve"><value>Origin</value></data>
+  <data name="TopRight" xml:space="preserve"><value>Top right</value></data>
+  <data name="TopLeft" xml:space="preserve"><value>Top left</value></data>
+  <data name="BottomRight" xml:space="preserve"><value>Bottom right</value></data>
+  <data name="BottomLeft" xml:space="preserve"><value>Bottom left</value></data>
+  <data name="Pixels" xml:space="preserve"><value>px</value></data>
+  <data name="LayoutGuide" xml:space="preserve"><value>Move cards in the preview or on the desktop. Drag a corner to resize.</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Remove" xml:space="preserve"><value>Delete</value></data>
+  <data name="Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="ClosedSuffix" xml:space="preserve"><value> (closed)</value></data>
+  <data name="HorizontalOffset" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="VerticalOffset" xml:space="preserve"><value>Vertical</value></data>
+  <data name="Width" xml:space="preserve"><value>Width</value></data>
+  <data name="Height" xml:space="preserve"><value>Height</value></data>
+  <data name="Preview" xml:space="preserve"><value>Primary display preview</value></data>
+  <data name="SaveSettings" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SaveSettingsFailed" xml:space="preserve"><value>Could not save settings</value></data>
+  <data name="Scope" xml:space="preserve"><value>Appearance scope</value></data>
+  <data name="DefaultAppearance" xml:space="preserve"><value>Default for all cards</value></data>
+  <data name="FollowDefault" xml:space="preserve"><value>Use default appearance</value></data>
+  <data name="CardTitle" xml:space="preserve"><value>Card title</value></data>
+  <data name="ShowTitle" xml:space="preserve"><value>Show title</value></data>
+  <data name="ShowIconNames" xml:space="preserve"><value>Show icon names</value></data>
+  <data name="ShowBorder" xml:space="preserve"><value>Show thin border</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Icon size</value></data>
+  <data name="IconGap" xml:space="preserve"><value>Icon spacing</value></data>
+  <data name="CornerRadius" xml:space="preserve"><value>Corner radius</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Transparency</value></data>
+  <data name="Blur" xml:space="preserve"><value>Blur</value></data>
+  <data name="PickGlassColor" xml:space="preserve"><value>Choose glass color</value></data>
+  <data name="PickTextColor" xml:space="preserve"><value>Choose text color</value></data>
+  <data name="ResetAppearance" xml:space="preserve"><value>Reset appearance</value></data>
+  <data name="ApplyTo" xml:space="preserve"><value>Apply to</value></data>
+  <data name="Content" xml:space="preserve"><value>Content</value></data>
+  <data name="Title" xml:space="preserve"><value>Title</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Text color</value></data>
+  <data name="Glass" xml:space="preserve"><value>Glass</value></data>
+  <data name="GlassColor" xml:space="preserve"><value>Glass color</value></data>
+  <data name="AppearanceGuide" xml:space="preserve"><value>Changes preview immediately. Transparency adjusts the tint. Blur is independent.</value></data>
+  <data name="TitleHint" xml:space="preserve"><value>Name each card individually</value></data>
+  <data name="ResetToDefault" xml:space="preserve"><value>Restore default appearance</value></data>
+  <data name="RemoveItem" xml:space="preserve"><value>Remove from card</value></data>
+  <data name="AddFiles" xml:space="preserve"><value>Add files…</value></data>
+  <data name="SaveCardFailed" xml:space="preserve"><value>Could not save the desktop card</value></data>
+  <data name="ReadCardFailed" xml:space="preserve"><value>Could not read the saved cards</value></data>
+  <data name="DropHint" xml:space="preserve"><value>Drop files, folders, or shortcuts here</value></data>
+  <data name="OpenItemFailed" xml:space="preserve"><value>Could not open this item</value></data>
+  <data name="InvalidJson" xml:space="preserve"><value>Card settings must be a JSON object.</value></data>
+  <data name="InvalidLayout" xml:space="preserve"><value>The card layout is invalid.</value></data>
+  <data name="CardDeleted" xml:space="preserve"><value>This card has been deleted.</value></data>
+  <data name="KeepingSettings" xml:space="preserve"><value>Could not read the saved cards. The original settings were kept. {0}</value></data>
+  <data name="NumberedCard" xml:space="preserve"><value>Card {0}</value></data>
+  <data name="CardAccessibility" xml:space="preserve"><value>Desktop card {0}</value></data>
+  <data name="General" xml:space="preserve"><value>General</value></data>
+  <data name="Language" xml:space="preserve"><value>Display language</value></data>
+  <data name="LaunchAtSignIn" xml:space="preserve"><value>Start when I sign in to Windows</value></data>
+  <data name="OpenSettingsFailed" xml:space="preserve"><value>Could not open settings</value></data>
+  <data name="StartupPathTooLong" xml:space="preserve"><value>The app path is too long for startup. Move the app to a folder with a shorter path.</value></data>
+</root>

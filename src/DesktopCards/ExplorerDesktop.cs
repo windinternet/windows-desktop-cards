@@ -231,6 +231,8 @@ internal sealed class ExplorerDesktop : IDisposable
         return IntPtr.Zero;
     }
 
+    internal void ResetWindows() => ClearWindows();
+
     private void ClearWindows()
     {
         foreach (var window in windows.Values)

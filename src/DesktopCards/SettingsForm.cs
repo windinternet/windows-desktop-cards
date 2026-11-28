@@ -6,13 +6,15 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
+using static DesktopCards.UiText;
+
 namespace DesktopCards;
 
 internal sealed class SettingsForm : Form
 {
     private sealed record CardEntry(int Id, bool Closed, string Label)
     {
-        public override string ToString() => Label + (Closed ? "（已关闭）" : "");
+        public override string ToString() => Label + (Closed ? T("ClosedSuffix") : "");
     }
 
     private sealed class PreviewPanel : Panel
@@ -31,26 +33,27 @@ internal sealed class SettingsForm : Form
     private IReadOnlyList<CardPlacement> Draft => session.Cards;
     private readonly PreviewPanel preview = new();
     private readonly ListBox cards = new() { Dock = DockStyle.Fill, IntegralHeight = false };
-    private readonly Button remove = LayoutButton("删除");
-    private readonly Button toggle = LayoutButton("关闭");
+    private readonly Button remove = LayoutButton(T("Remove"));
+    private readonly Button toggle = LayoutButton(T("Close"));
     private readonly NumericUpDown[] coordinates = Enumerable.Range(0, 4)
-        .Select(_ => new NumericUpDown { Dock = DockStyle.Fill }).ToArray();
+        .Select(_ => new NumericUpDown { Dock = DockStyle.Fill, Width = 68 }).ToArray();
     private bool updatingFields;
     private Point dragStart;
     private Rectangle initialBounds;
     private ResizeCorner? resizeCorner;
 
-    internal SettingsForm(LayoutEditSession session)
+    internal SettingsForm(LayoutEditSession session, bool startsAtSignIn)
     {
         this.session = session;
         workArea = session.WorkArea;
-        Text = "桌面卡片设置";
+        Text = T("SettingsTitle");
+        Icon = AppIcon.Window;
         StartPosition = FormStartPosition.Manual;
         var monitor = Screen.PrimaryScreen?.WorkingArea ?? Rectangle.Empty;
         Location = new Point(monitor.Left + 32, monitor.Top + 36);
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(820, 500);
-        MinimumSize = new Size(640, 408);
+        MinimumSize = new Size(760, 408);
         Font = new Font("Microsoft YaHei UI", 9);
         BackColor = Color.White;
 
@@ -60,10 +63,29 @@ internal sealed class SettingsForm : Form
         Controls.Add(frame);
         var tabs = new TabControl { Dock = DockStyle.Fill };
         frame.Controls.Add(tabs, 0, 0);
-        var layoutTab = new TabPage("布局") { BackColor = Color.White };
-        var appearanceTab = new TabPage("外观");
-        tabs.TabPages.AddRange([layoutTab, appearanceTab]);
+        var layoutTab = new TabPage(T("Layout")) { BackColor = Color.White };
+        var appearanceTab = new TabPage(T("Appearance"));
+        var generalTab = new TabPage(T("General")) { BackColor = Color.White };
+        tabs.TabPages.AddRange([layoutTab, appearanceTab, generalTab]);
         appearanceTab.Controls.Add(new AppearancePanel(session));
+        var general = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill, AutoScroll = true, FlowDirection = FlowDirection.TopDown,
+            WrapContents = false, Padding = new Padding(12)
+        };
+        generalTab.Controls.Add(general);
+        var language = new ComboBox
+        {
+            DropDownStyle = ComboBoxStyle.DropDownList, Width = 180, AccessibleName = T("Language")
+        };
+        language.Items.AddRange(["简体中文", "English"]);
+        language.SelectedIndex = Language == English ? 1 : 0;
+        var startup = new CheckBox
+        {
+            AutoSize = true, Text = T("LaunchAtSignIn"), Checked = startsAtSignIn,
+            Margin = new Padding(3, 12, 3, 3)
+        };
+        general.Controls.AddRange([new Label { Text = T("Language"), AutoSize = true }, language, startup]);
         var root = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(10), ColumnCount = 2, RowCount = 2 };
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 188));
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -71,23 +93,23 @@ internal sealed class SettingsForm : Form
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         layoutTab.Controls.Add(root);
 
-        var title = new Label { Text = "卡片布局", Font = new Font(Font, FontStyle.Bold), AutoSize = true, Margin = new Padding(3, 3, 0, 9) };
+        var title = new Label { Text = T("CardLayout"), Font = new Font(Font, FontStyle.Bold), AutoSize = true, Margin = new Padding(3, 3, 0, 9) };
         root.Controls.Add(title, 0, 0);
         var header = new FlowLayoutPanel
         {
             AutoSize = true, Dock = DockStyle.Fill, WrapContents = false, Margin = new Padding(0, 0, 0, 8)
         };
-        var mode = new ComboBox { Width = 86, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "布局模式" };
-        mode.Items.AddRange(["自由", "网格"]);
+        var mode = new ComboBox { Width = 86, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = T("LayoutMode") };
+        mode.Items.AddRange([T("Free"), T("Grid")]);
         mode.SelectedIndex = (int)session.Options.Mode;
         var gridStep = new NumericUpDown
         {
             Width = 64, Minimum = LayoutOptions.MinimumGridStep, Maximum = LayoutOptions.MaximumGridStep,
-            Value = session.Options.GridStep, AccessibleName = "网格间距"
+            Value = session.Options.GridStep, AccessibleName = T("GridSpacing")
         };
         gridStep.Enabled = session.Options.Mode == LayoutMode.Grid;
-        var origin = new ComboBox { Width = 84, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "桌面原点" };
-        origin.Items.AddRange(["右上角", "左上角", "右下角", "左下角"]);
+        var origin = new ComboBox { Width = 114, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = T("Origin") };
+        origin.Items.AddRange([T("TopRight"), T("TopLeft"), T("BottomRight"), T("BottomLeft")]);
         origin.SelectedIndex = (int)session.Options.Origin;
         void UpdateOptions()
         {
@@ -99,14 +121,14 @@ internal sealed class SettingsForm : Form
         gridStep.ValueChanged += (_, _) => UpdateOptions();
         origin.SelectedIndexChanged += (_, _) => UpdateOptions();
         header.Controls.AddRange([mode,
-            new Label { Text = "网格间距", AutoSize = true, Margin = new Padding(8, 7, 1, 0) }, gridStep,
-            new Label { Text = "像素", AutoSize = true, Margin = new Padding(1, 7, 0, 0) },
-            new Label { Text = "桌面原点", AutoSize = true, Margin = new Padding(9, 7, 1, 0) }, origin]);
+            new Label { Text = T("GridSpacing"), AutoSize = true, Margin = new Padding(8, 7, 1, 0) }, gridStep,
+            new Label { Text = T("Pixels"), AutoSize = true, Margin = new Padding(1, 7, 0, 0) },
+            new Label { Text = T("Origin"), AutoSize = true, Margin = new Padding(9, 7, 1, 0) }, origin]);
         root.Controls.Add(header, 1, 0);
 
         var guide = new Label
         {
-            Text = "在桌面或预览中拖动卡片，拖任意一角调整大小。",
+            Text = T("LayoutGuide"),
             ForeColor = Color.FromArgb(68, 80, 103),
             AutoSize = true,
             Margin = new Padding(3, 3, 0, 9)
@@ -117,11 +139,11 @@ internal sealed class SettingsForm : Form
         side.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         side.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         root.Controls.Add(side, 0, 1);
-        cards.AccessibleName = "桌面卡片";
+        cards.AccessibleName = T("AppName");
         side.Controls.Add(cards, 0, 0);
 
         var tools = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = false };
-        var add = LayoutButton("添加");
+        var add = LayoutButton(T("Add"));
         add.Click += (_, _) => AddCard();
         remove.Click += (_, _) => RemoveCard();
         toggle.Click += (_, _) =>
@@ -135,9 +157,9 @@ internal sealed class SettingsForm : Form
         side.Controls.Add(tools, 0, 1);
 
         var fields = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 2, RowCount = 4 };
-        fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 68));
+        fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 86));
         fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        string[] names = ["水平边距", "垂直边距", "宽度", "高度"];
+        string[] names = [T("HorizontalOffset"), T("VerticalOffset"), T("Width"), T("Height")];
         for (int index = 0; index < coordinates.Length; index++)
         {
             var field = coordinates[index];
@@ -150,7 +172,7 @@ internal sealed class SettingsForm : Form
         }
         side.Controls.Add(fields, 0, 2);
 
-        preview.AccessibleName = "主屏布局预览";
+        preview.AccessibleName = T("Preview");
         preview.Paint += DrawPreview;
         preview.MouseDown += BeginDrag;
         preview.MouseMove += MoveDrag;
@@ -167,17 +189,25 @@ internal sealed class SettingsForm : Form
             Dock = DockStyle.Fill, AutoSize = true, FlowDirection = FlowDirection.RightToLeft,
             Margin = new Padding(0, 10, 0, 0)
         };
-        var save = new Button { Text = "保存设置", AutoSize = true, MinimumSize = new Size(105, 32) };
-        var cancel = new Button { Text = "取消", AutoSize = true, MinimumSize = new Size(82, 32) };
+        var save = new Button { Text = T("SaveSettings"), AutoSize = true, MinimumSize = new Size(105, 32) };
+        var cancel = new Button { Text = T("Cancel"), AutoSize = true, MinimumSize = new Size(82, 32) };
         save.Click += (_, _) =>
         {
             try
             {
-                session.Save();
+                string selectedLanguage = language.SelectedIndex == 1 ? English : Chinese;
+                if (startup.Checked == startsAtSignIn)
+                {
+                    session.Save(selectedLanguage);
+                }
+                else
+                {
+                    LoginStartup.Save(startup.Checked, () => session.Save(selectedLanguage));
+                }
             }
-            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException)
             {
-                MessageBox.Show(this, error.Message, "无法保存设置", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, error.Message, T("SaveSettingsFailed"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             Close();
@@ -243,7 +273,7 @@ internal sealed class SettingsForm : Form
         bool hasSelection = index >= 0;
         remove.Enabled = hasSelection;
         toggle.Enabled = hasSelection;
-        toggle.Text = hasSelection && Draft[index].Closed ? "打开" : "关闭";
+        toggle.Text = hasSelection && Draft[index].Closed ? T("Open") : T("Close");
         updatingFields = true;
         try
         {

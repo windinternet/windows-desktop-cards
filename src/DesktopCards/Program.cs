@@ -1,6 +1,9 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Windows.Forms;
+
+using static DesktopCards.UiText;
 
 namespace DesktopCards;
 
@@ -18,7 +21,22 @@ internal static class Program
         Application.EnableVisualStyles();
         Application.OleRequired();
         var store = new CardStore();
+        SetLanguage(store.Language);
         using var desktop = new ExplorerDesktop(store);
+        using var trayMenu = new ContextMenuStrip();
+        using var tray = new NotifyIcon
+        {
+            Icon = AppIcon.Tray,
+            ContextMenuStrip = trayMenu
+        };
+        var settingsItem = trayMenu.Items.Add(T("SettingsMenu"));
+        trayMenu.Items.Add(new ToolStripSeparator());
+        var showItem = trayMenu.Items.Add(T("ShowCards"));
+        var hideItem = trayMenu.Items.Add(T("HideCards"));
+        var exitItem = trayMenu.Items.Add(T("Exit"));
+        tray.Text = T("AppName");
+        tray.Visible = true;
+
         SettingsForm? settings = null;
         void OpenSettings()
         {
@@ -29,10 +47,31 @@ internal static class Program
                 return;
             }
             var session = new LayoutEditSession(store, desktop.WorkAreaForSettings());
-            settings = new SettingsForm(session);
+            bool startsAtSignIn;
+            try
+            {
+                startsAtSignIn = LoginStartup.IsEnabled();
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+            {
+                MessageBox.Show(error.Message, T("OpenSettingsFailed"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            settings = new SettingsForm(session, startsAtSignIn);
             settings.FormClosed += (_, _) =>
             {
                 settings = null;
+                string previousLanguage = Language;
+                SetLanguage(store.Language);
+                if (Language != previousLanguage)
+                {
+                    settingsItem.Text = T("SettingsMenu");
+                    showItem.Text = T("ShowCards");
+                    hideItem.Text = T("HideCards");
+                    exitItem.Text = T("Exit");
+                    tray.Text = T("AppName");
+                    desktop.ResetWindows();
+                }
                 desktop.SetEditor(null);
             };
             desktop.SetEditor(session);
@@ -45,20 +84,10 @@ internal static class Program
             desktop.Refresh();
         }
 
-        using var trayMenu = new ContextMenuStrip();
-        trayMenu.Items.Add("设置…", null, (_, _) => OpenSettings());
-        trayMenu.Items.Add(new ToolStripSeparator());
-        trayMenu.Items.Add("显示卡片", null, (_, _) => SetCardVisibility(true));
-        trayMenu.Items.Add("隐藏卡片", null, (_, _) => SetCardVisibility(false));
-        trayMenu.Items.Add("退出", null, (_, _) => Application.ExitThread());
-
-        using var tray = new NotifyIcon
-        {
-            Icon = System.Drawing.SystemIcons.Application,
-            Text = "桌面卡片",
-            Visible = true,
-            ContextMenuStrip = trayMenu
-        };
+        settingsItem.Click += (_, _) => OpenSettings();
+        showItem.Click += (_, _) => SetCardVisibility(true);
+        hideItem.Click += (_, _) => SetCardVisibility(false);
+        exitItem.Click += (_, _) => Application.ExitThread();
         tray.DoubleClick += (_, _) => OpenSettings();
         using var refresh = new System.Windows.Forms.Timer { Interval = 2000 };
         refresh.Tick += (_, _) => desktop.Refresh();
